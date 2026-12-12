@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { authClient } from "../lib/authClient";
 import { authErrorMessage, PASSWORD_HINT, validateRegistration } from "../lib/authValidation";
+import PasswordInput from "../components/PasswordInput";
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -94,8 +95,7 @@ export default function RegisterPage() {
 
         <div className="w-full relative group">
           <div className="drafting-box absolute inset-0"></div>
-          <input
-            type="password"
+          <PasswordInput
             placeholder="Password..."
             autoComplete="new-password"
             required
@@ -111,8 +111,7 @@ export default function RegisterPage() {
 
         <div className="w-full relative group">
           <div className="drafting-box absolute inset-0"></div>
-          <input
-            type="password"
+          <PasswordInput
             placeholder="Confirm password..."
             autoComplete="new-password"
             required

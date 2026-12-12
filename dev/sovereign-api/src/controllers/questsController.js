@@ -26,6 +26,7 @@ export async function getQuests(req, res) {
       id: quest.key,
       title: quest.title,
       xpReward: quest.xpReward,
+      description: quest.description,
       completed: req.user.completedQuestKeys.includes(quest.key),
     }))
   );

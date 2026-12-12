@@ -1,10 +1,9 @@
-import { useNavigate } from "react-router";
+import NavMenu from "../components/NavMenu";
 import { useApi } from "../hooks/useApi";
 import { fetchMe, fetchNodes } from "../lib/api";
 import { authClient, displayNameOf } from "../lib/authClient";
 
 export default function ProfilePage() {
-  const navigate = useNavigate();
   const { data: me, loading: meLoading, error: meError } = useApi(fetchMe);
   const { data: nodes, loading: nodesLoading, error: nodesError } = useApi(fetchNodes);
   const { data: session } = authClient.useSession();
@@ -22,19 +21,7 @@ export default function ProfilePage() {
           </h2>
         </div>
 
-        {/* Hamburger Menu -> Back to Dashboard */}
-        <button
-          type="button"
-          aria-label="Back to dashboard"
-          className="cursor-pointer group mt-2"
-          onClick={() => navigate("/dashboard")}
-        >
-          <div className="flex flex-col gap-2">
-            <div className="w-10 h-1 bg-white group-hover:bg-blue-500 transition-colors"></div>
-            <div className="w-10 h-1 bg-white group-hover:bg-blue-500 transition-colors"></div>
-            <div className="w-10 h-1 bg-white group-hover:bg-blue-500 transition-colors"></div>
-          </div>
-        </button>
+        <NavMenu />
       </header>
 
       <main className="relative flex-1 w-full px-12 py-8 flex justify-center gap-12">

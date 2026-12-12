@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import NavMenu from "../components/NavMenu";
 import { useApi } from "../hooks/useApi";
 import { fetchMe, fetchNodes, masterNode } from "../lib/api";
 
 export default function SkillTreePage() {
-  const navigate = useNavigate();
   const {
     data: nodeData,
     loading,
@@ -107,17 +106,7 @@ export default function SkillTreePage() {
           </h2>
         </div>
 
-        {/* Hamburger Menu -> Back to Dashboard */}
-        <div
-          className="cursor-pointer group mt-2 pointer-events-auto"
-          onClick={() => navigate("/dashboard")}
-        >
-          <div className="flex flex-col gap-2">
-            <div className="w-10 h-1 bg-white group-hover:bg-blue-500 transition-colors"></div>
-            <div className="w-10 h-1 bg-white group-hover:bg-blue-500 transition-colors"></div>
-            <div className="w-10 h-1 bg-white group-hover:bg-blue-500 transition-colors"></div>
-          </div>
-        </div>
+        <NavMenu />
       </header>
 
       {/* --- DRAGGABLE PANNING CANVAS --- */}

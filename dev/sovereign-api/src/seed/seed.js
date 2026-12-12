@@ -91,10 +91,34 @@ const nodes = [
 ];
 
 const quests = [
-  { key: 1, title: "100 Pushups", xpReward: 50 },
-  { key: 2, title: "5x10 Pullups", xpReward: 50 },
-  { key: 3, title: "150g Protein", xpReward: 50 },
-  { key: 4, title: "10 Min L-Sit Grind", xpReward: 50 },
+  {
+    key: 1,
+    title: "100 Pushups",
+    xpReward: 50,
+    description:
+      "Do 100 pushups over the day, in as many sets as you need. Keep a straight line from shoulders to heels.",
+  },
+  {
+    key: 2,
+    title: "5x10 Pullups",
+    xpReward: 50,
+    description:
+      "5 sets of 10 pullups, resting as needed between sets. Start from a dead hang and get your chin over the bar.",
+  },
+  {
+    key: 3,
+    title: "150g Protein",
+    xpReward: 50,
+    description:
+      "Eat about 150 grams of protein today. Strength skills are built in recovery, and protein is what rebuilds muscle.",
+  },
+  {
+    key: 4,
+    title: "10 Min L-Sit Grind",
+    xpReward: 50,
+    description:
+      "Spend 10 minutes total holding an L-sit, legs straight out in front of you, in short holds. Tuck your knees if it's too hard.",
+  },
 ];
 
 async function seed() {
