@@ -2,12 +2,28 @@
 // readable feedback; the API still checks everything again, since it can't trust the browser.
 const USERNAME_PATTERN = /^[A-Za-z0-9_.]{3,30}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MIN_PASSWORD = 8;
+export const MIN_PASSWORD = 8;
 const MAX_PASSWORD = 128;
+
+// Same list and rules as the API's src/passwordRules.js. Keep the two in step.
+const COMMON_PASSWORDS = new Set([
+  "password1", "password12", "password123", "passw0rd", "p@ssw0rd",
+  "qwerty123", "qwerty12", "1q2w3e4r", "1qaz2wsx", "abc12345",
+  "abcd1234", "abc123456", "iloveyou1", "letmein1", "welcome1",
+  "welcome123", "admin123", "sunshine1", "football1", "monkey123",
+]);
+
+export const PASSWORD_HINT = `At least ${MIN_PASSWORD} characters, with at least one letter and one number.`;
 
 function passwordProblem(password) {
   if (password.length < MIN_PASSWORD) return `Passwords need at least ${MIN_PASSWORD} characters.`;
   if (password.length > MAX_PASSWORD) return `Passwords can't be longer than ${MAX_PASSWORD} characters.`;
+  if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+    return "Passwords need at least one letter and one number.";
+  }
+  if (COMMON_PASSWORDS.has(password.toLowerCase())) {
+    return "That password is too common. Please choose something harder to guess.";
+  }
   return null;
 }
 
@@ -26,6 +42,12 @@ export function validateRegistration({ username, email, password, confirmPasswor
 
 export function validateLogin({ identifier, password }) {
   if (!identifier || !password) return "Please enter your email or username and your password.";
+  // Every account's password is at least this long, so a shorter one can't be right.
+  // Catching it here saves a trip to the server. Only length is checked: accounts made
+  // before the letter-and-number rule must still be able to sign in.
+  if (password.length < MIN_PASSWORD) {
+    return `Passwords are at least ${MIN_PASSWORD} characters. Please check yours and try again.`;
+  }
   return null;
 }
 
@@ -48,6 +70,8 @@ const MESSAGES = {
 
 export function authErrorMessage(error) {
   if (MESSAGES[error.code]) return MESSAGES[error.code];
+  // The API's own password rules already return a readable message.
+  if (error.code === "WEAK_PASSWORD" && error.message) return error.message;
   // A field failed the API's own format checks, such as a malformed email.
   if (error.code === "VALIDATION_ERROR") {
     return error.message?.includes("email")

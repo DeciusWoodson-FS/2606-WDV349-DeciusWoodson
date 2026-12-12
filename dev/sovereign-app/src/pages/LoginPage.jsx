@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { authClient } from "../lib/authClient";
 import { authErrorMessage, validateLogin } from "../lib/authValidation";
+import PasswordInput from "../components/PasswordInput";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -77,8 +78,7 @@ export default function LoginPage() {
           <div className="absolute -right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border border-white/0 group-focus-within:border-white/50 group-hover:border-white/50 transition-colors pointer-events-none z-30 flex items-center justify-center">
             <div className="w-1 h-1 bg-white/0 group-focus-within:bg-white/80 group-hover:bg-white/80 rounded-full transition-colors"></div>
           </div>
-          <input
-            type="password"
+          <PasswordInput
             placeholder="Password"
             autoComplete="current-password"
             required
