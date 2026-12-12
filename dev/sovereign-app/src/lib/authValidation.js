@@ -42,6 +42,12 @@ export function validateRegistration({ username, email, password, confirmPasswor
 
 export function validateLogin({ identifier, password }) {
   if (!identifier || !password) return "Please enter your email or username and your password.";
+  // Every account's password is at least this long, so a shorter one can't be right.
+  // Catching it here saves a trip to the server. Only length is checked: accounts made
+  // before the letter-and-number rule must still be able to sign in.
+  if (password.length < MIN_PASSWORD) {
+    return `Passwords are at least ${MIN_PASSWORD} characters. Please check yours and try again.`;
+  }
   return null;
 }
 
