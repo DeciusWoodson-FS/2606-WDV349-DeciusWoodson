@@ -7,6 +7,14 @@
       "runtimeArgs": ["run", "dev", "--", "--port", "5173"],
       "cwd": "dev/sovereign-app",
       "port": 5173
+    },
+    {
+      "name": "sovereign-app-test",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--port", "5199", "--strictPort"],
+      "cwd": "dev/sovereign-app",
+      "env": { "VITE_API_URL": "http://localhost:4099" },
+      "port": 5199
     }
   ]
 }

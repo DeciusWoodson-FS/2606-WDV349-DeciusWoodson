@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { authClient } from "../lib/authClient";
-import { authErrorMessage, validateRegistration } from "../lib/authValidation";
+import { authErrorMessage, PASSWORD_HINT, validateRegistration } from "../lib/authValidation";
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -99,11 +99,15 @@ export default function RegisterPage() {
             placeholder="Password..."
             autoComplete="new-password"
             required
+            aria-describedby="password-hint"
             value={regPassword}
             onChange={(e) => setRegPassword(e.target.value)}
             className="w-full px-5 py-3 outline-none font-cambria text-lg text-neutral-200 placeholder-neutral-500 bg-transparent relative z-30"
           />
         </div>
+        <p id="password-hint" className="w-full -mt-3 font-cambria text-sm text-neutral-500">
+          {PASSWORD_HINT}
+        </p>
 
         <div className="w-full relative group">
           <div className="drafting-box absolute inset-0"></div>
