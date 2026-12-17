@@ -180,6 +180,8 @@ Planned after the Beta, as described in the [Change Order](./docs/ChangeOrder.md
 
 ## Documentation
 
+The [documentation index](./docs/README.md) lists every project document with a short description.
+
 - [Project Proposal](./docs/ProjectProposal.md)
 - [Tech Stack](./docs/TechStack.md)
 - [Change Order](./docs/ChangeOrder.md)
@@ -187,6 +189,8 @@ Planned after the Beta, as described in the [Change Order](./docs/ChangeOrder.md
 - [Research Notes](./docs/research/)
 - [Wireframes](./docs/designs/)
 - [Weekly Log](./docs/log.md)
+- [Marketing, SEO and Analytics Plan](./docs/marketing/DeciusWoodson_SEO_Plan.pdf)
+- [Press Release](./docs/marketing/DeciusWoodson_Press_Release.pdf)
 
 ## Acknowledgements
 
