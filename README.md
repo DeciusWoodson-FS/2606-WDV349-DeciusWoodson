@@ -10,10 +10,20 @@
 
 # Sovereign
 
-**Live Beta:** [sovereign-one-sigma.vercel.app](https://sovereign-one-sigma.vercel.app)
+**Live site:** [sovereign-one-sigma.vercel.app](https://sovereign-one-sigma.vercel.app)
+
+## Handoff Packet
+
+| | |
+| --- | --- |
+| **[Installation Guide](./INSTALL.md)** | Step-by-step instructions to install and run Sovereign on your own computer or server |
+| **[Maintenance Plan](./docs/MaintenancePlan.md)** | How the site is kept running, secure and up to date after launch |
+| **[Database](./database/README.md)** | The skill tree and quest data, and how to load and back up the database |
+| **[Documentation Index](./docs/README.md)** | Every project document: proposal, tech stack, change order, test plan, research, designs, marketing plan and press release |
 
 ## Table of Contents
 
+- [Handoff Packet](#handoff-packet)
 - [General Information](#general-information)
 - [Technologies Used](#technologies-used)
 - [Features](#features)
@@ -43,12 +53,13 @@ Sovereign is a calisthenics fitness application that uses Role-Playing Game (RPG
 
 ## Features
 
-- **Accounts:** register with a unique username, then sign in with either your email or username. Passwords are hashed, and the session is kept in a secure cookie.
-- **Skill Tree:** the complete Push branch, eight nodes from the Standard Pushup up to the Full Planche. Each node shows its target muscles and form cues, and mastering one unlocks the next. The tree can be dragged to pan around.
+- **Accounts:** register with a unique username, then sign in with either your email or username. Passwords need at least 8 characters with a letter and a number, are checked on the server, and are stored hashed. Password fields have a Show/Hide toggle.
+- **Skill Tree:** the complete Push branch, eight nodes from the Standard Pushup up to the Full Planche. Each node shows its target muscles and form cues, and mastering one unlocks the next. The tree can be dragged to pan around, within limits, and a Re-center button brings it back.
 - **Leveling:** mastering a node awards XP (300 for the Full Planche apex node), and each level takes a little more XP than the last.
-- **Daily Quests:** four quests that can each be completed once per day for 50 XP, and reset the next day.
+- **Daily Quests:** four quests at the center of the Dashboard that can each be completed once per day for 50 XP, and reset the next day. Each has a **?** button that explains it.
 - **Dashboard:** your level, XP, daily quests, skills mastered, the next skill to work on, and your most recent achievements.
 - **Profile:** your name, level, XP to the next level, and every skill you've mastered.
+- **Navigation:** one menu, the same on every signed-in page, with links to each page, a "How it works" guide that also opens on the first visit, and Log out.
 - **Protected pages:** the Dashboard, Skill Tree, and Profile require signing in, and every account's progress is kept separate.
 
 ## Project Structure
@@ -57,12 +68,15 @@ Sovereign is a calisthenics fitness application that uses Role-Playing Game (RPG
 dev/
   sovereign-app/   Frontend: React, Vite, and Tailwind
   sovereign-api/   Backend: Express, MongoDB, and Better-Auth
-docs/              Proposal, change order, research notes, test plan, and weekly log
+database/          Skill tree and quest data exports
+docs/              Proposal, change order, research notes, test plan, maintenance plan, and weekly log
 ```
 
 Each project has its own `package.json` and is installed and run separately. The API's routes, data model, and auth setup are documented in [dev/sovereign-api/README.md](./dev/sovereign-api/README.md).
 
 ## Setup
+
+These are the steps for running Sovereign locally while developing. To install it on a server for evaluation, follow the [Installation Guide](./INSTALL.md).
 
 ### Prerequisites
 
@@ -163,7 +177,7 @@ On Render, `BETTER_AUTH_URL` and `CLIENT_ORIGIN` are both set to the Vercel prod
 
 ## Project Status
 
-Project is: **Beta.** The core features are complete and deployed, and every test in the [test plan](./docs/TestPlan.md) passes on the live site.
+Project is: **Launched.** The core features are complete and deployed, beta feedback has been addressed, and ongoing upkeep follows the [Maintenance Plan](./docs/MaintenancePlan.md).
 
 ## Room for Improvement
 
@@ -180,13 +194,19 @@ Planned after the Beta, as described in the [Change Order](./docs/ChangeOrder.md
 
 ## Documentation
 
+The [documentation index](./docs/README.md) lists every project document with a short description.
+
 - [Project Proposal](./docs/ProjectProposal.md)
 - [Tech Stack](./docs/TechStack.md)
 - [Change Order](./docs/ChangeOrder.md)
 - [Test Plan](./docs/TestPlan.md)
+- [Maintenance Plan](./docs/MaintenancePlan.md)
+- [Installation Guide](./INSTALL.md)
 - [Research Notes](./docs/research/)
 - [Wireframes](./docs/designs/)
 - [Weekly Log](./docs/log.md)
+- [Marketing, SEO and Analytics Plan](./docs/marketing/DeciusWoodson_SEO_Plan.pdf)
+- [Press Release](./docs/marketing/DeciusWoodson_Press_Release.pdf)
 
 ## Acknowledgements
 

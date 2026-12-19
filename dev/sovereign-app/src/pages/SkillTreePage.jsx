@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import NavMenu from "../components/NavMenu";
 import { useApi } from "../hooks/useApi";
 import { fetchMe, fetchNodes, masterNode } from "../lib/api";
+import { xpPercent } from "../lib/progress";
 
 export default function SkillTreePage() {
-  const navigate = useNavigate();
   const {
     data: nodeData,
     loading,
@@ -26,10 +26,21 @@ export default function SkillTreePage() {
     setStartPos({ x: e.clientX - pan.x, y: e.clientY - pan.y });
   };
 
+  // Keeps the tree from being dragged out of sight: it can move at most this share
+  // of the window in any direction, so part of it always stays on screen.
+  const PAN_LIMIT = 0.25;
+  const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+
   const handleMouseMove = (e) => {
     if (!isDragging) return;
-    setPan({ x: e.clientX - startPos.x, y: e.clientY - startPos.y });
+    setPan({
+      x: clamp(e.clientX - startPos.x, window.innerWidth * PAN_LIMIT),
+      y: clamp(e.clientY - startPos.y, window.innerHeight * PAN_LIMIT),
+    });
   };
+
+  const recenter = () => setPan({ x: 0, y: 0 });
+  const isCentered = pan.x === 0 && pan.y === 0;
 
   const handleMouseUp = () => {
     setIsDragging(false);
@@ -59,7 +70,6 @@ export default function SkillTreePage() {
     }
   };
 
-  const xpPercent = me ? Math.min(100, Math.round((me.xp / me.xpToNextLevel) * 100)) : 0;
 
   return (
     <div className="min-h-screen w-full flex flex-col relative z-10 text-neutral-200 overflow-hidden font-cambria">
@@ -80,7 +90,7 @@ export default function SkillTreePage() {
             <div className="relative h-2 w-full bg-neutral-800 border border-neutral-700 overflow-hidden shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)]">
               <div
                 className="absolute top-0 left-0 h-full bg-green-400 shadow-[0_0_10px_rgba(74,222,128,0.8)]"
-                style={{ width: `${xpPercent}%` }}
+                style={{ width: `${xpPercent(me)}%` }}
               ></div>
             </div>
           </div>
@@ -96,17 +106,7 @@ export default function SkillTreePage() {
           </h2>
         </div>
 
-        {/* Hamburger Menu -> Back to Dashboard */}
-        <div
-          className="cursor-pointer group mt-2 pointer-events-auto"
-          onClick={() => navigate("/dashboard")}
-        >
-          <div className="flex flex-col gap-2">
-            <div className="w-10 h-1 bg-white group-hover:bg-blue-500 transition-colors"></div>
-            <div className="w-10 h-1 bg-white group-hover:bg-blue-500 transition-colors"></div>
-            <div className="w-10 h-1 bg-white group-hover:bg-blue-500 transition-colors"></div>
-          </div>
-        </div>
+        <NavMenu />
       </header>
 
       {/* --- DRAGGABLE PANNING CANVAS --- */}
@@ -131,7 +131,9 @@ export default function SkillTreePage() {
 
         {/* Everything inside this div moves when panned */}
         <div
-          className="absolute inset-0 w-full h-full transition-transform duration-0 ease-linear origin-center z-10"
+          className={`absolute inset-0 w-full h-full origin-center z-10 ${
+            isDragging ? "" : "transition-transform duration-300 ease-out"
+          }`}
           style={{ transform: `translate(${pan.x}px, ${pan.y}px)` }}
         >
           {/* Connecting Lines */}
@@ -202,6 +204,21 @@ export default function SkillTreePage() {
             );
           })}
         </div>
+      </div>
+
+      {/* Re-center control, kept above the canvas so it's always reachable */}
+      <div className="absolute bottom-6 right-12 z-40 flex flex-col items-end gap-1">
+        <button
+          type="button"
+          onClick={recenter}
+          disabled={isCentered}
+          className="border border-blue-500 bg-neutral-950/80 text-blue-400 px-5 py-2 font-heading text-sm uppercase tracking-widest hover:bg-blue-900/50 transition-colors disabled:opacity-40 disabled:cursor-default disabled:hover:bg-neutral-950/80"
+        >
+          Re-center tree
+        </button>
+        <span className="font-cambria text-xs text-neutral-500 select-none">
+          Drag the background to look around
+        </span>
       </div>
 
       {/* --- STATIC SIDE PANELS (Float above the panning canvas) --- */}

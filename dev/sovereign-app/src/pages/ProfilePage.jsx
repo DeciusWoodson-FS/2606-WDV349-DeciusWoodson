@@ -1,15 +1,14 @@
-import { useNavigate } from "react-router";
+import NavMenu from "../components/NavMenu";
 import { useApi } from "../hooks/useApi";
 import { fetchMe, fetchNodes } from "../lib/api";
+import { xpPercent } from "../lib/progress";
 import { authClient, displayNameOf } from "../lib/authClient";
 
 export default function ProfilePage() {
-  const navigate = useNavigate();
   const { data: me, loading: meLoading, error: meError } = useApi(fetchMe);
   const { data: nodes, loading: nodesLoading, error: nodesError } = useApi(fetchNodes);
   const { data: session } = authClient.useSession();
 
-  const xpPercent = me ? Math.min(100, Math.round((me.xp / me.xpToNextLevel) * 100)) : 0;
   const masteredNodes = nodes?.filter((n) => n.status === "mastered") ?? [];
 
   return (
@@ -22,19 +21,7 @@ export default function ProfilePage() {
           </h2>
         </div>
 
-        {/* Hamburger Menu -> Back to Dashboard */}
-        <button
-          type="button"
-          aria-label="Back to dashboard"
-          className="cursor-pointer group mt-2"
-          onClick={() => navigate("/dashboard")}
-        >
-          <div className="flex flex-col gap-2">
-            <div className="w-10 h-1 bg-white group-hover:bg-blue-500 transition-colors"></div>
-            <div className="w-10 h-1 bg-white group-hover:bg-blue-500 transition-colors"></div>
-            <div className="w-10 h-1 bg-white group-hover:bg-blue-500 transition-colors"></div>
-          </div>
-        </button>
+        <NavMenu />
       </header>
 
       <main className="relative flex-1 w-full px-12 py-8 flex justify-center gap-12">
@@ -63,7 +50,7 @@ export default function ProfilePage() {
                 <div className="relative h-4 w-full bg-neutral-800 border border-neutral-700 overflow-hidden shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)]">
                   <div
                     className="absolute top-0 left-0 h-full bg-green-400 shadow-[0_0_10px_rgba(74,222,128,0.8)]"
-                    style={{ width: `${xpPercent}%` }}
+                    style={{ width: `${xpPercent(me)}%` }}
                   ></div>
                 </div>
                 <span className="font-heading text-sm text-neutral-400">
