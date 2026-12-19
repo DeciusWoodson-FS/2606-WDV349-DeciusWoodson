@@ -4,9 +4,10 @@ import Node from "../models/Node.js";
 import Quest from "../models/Quest.js";
 import mongoose from "mongoose";
 
-// Mirrors the fixture data in dev/sovereign-app/src/pages/SkillTreePage.jsx.
-// The `connections` pairs there ([parentId, childId]) become each node's
-// `prerequisites` list here.
+// The skill tree and daily quests. Running the seed again updates each entry by its
+// `key`, so it's safe on a live database: user progress, which refers to these keys,
+// is never touched. `x` and `y` place a node on the tree as percentages of its width
+// and height, and `prerequisites` lists the keys that must be mastered first.
 const nodes = [
   {
     key: 1,

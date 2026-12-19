@@ -6,7 +6,7 @@
 
 <br>
 
-## Topic - Replace with your topic
+## Topic - Frontend Development & Thinking in React
 
 This document contains general notes related to Frontend development, thinking in React and file structure. This research serves as the basis for the thought process and structure moviing forward as I focus on creating the frontend for Sovereign.
 

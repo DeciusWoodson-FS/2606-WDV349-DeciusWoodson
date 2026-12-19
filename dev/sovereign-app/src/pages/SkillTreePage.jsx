@@ -2,6 +2,7 @@ import { useState } from "react";
 import NavMenu from "../components/NavMenu";
 import { useApi } from "../hooks/useApi";
 import { fetchMe, fetchNodes, masterNode } from "../lib/api";
+import { xpPercent } from "../lib/progress";
 
 export default function SkillTreePage() {
   const {
@@ -69,7 +70,6 @@ export default function SkillTreePage() {
     }
   };
 
-  const xpPercent = me ? Math.min(100, Math.round((me.xp / me.xpToNextLevel) * 100)) : 0;
 
   return (
     <div className="min-h-screen w-full flex flex-col relative z-10 text-neutral-200 overflow-hidden font-cambria">
@@ -90,7 +90,7 @@ export default function SkillTreePage() {
             <div className="relative h-2 w-full bg-neutral-800 border border-neutral-700 overflow-hidden shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)]">
               <div
                 className="absolute top-0 left-0 h-full bg-green-400 shadow-[0_0_10px_rgba(74,222,128,0.8)]"
-                style={{ width: `${xpPercent}%` }}
+                style={{ width: `${xpPercent(me)}%` }}
               ></div>
             </div>
           </div>

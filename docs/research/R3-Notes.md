@@ -6,7 +6,7 @@
 
 <br>
 
-## Topic - Replace with your topic
+## Topic - Design Theory & Usability
 
 This document contains general notes related to Design Theory, Usability when it comes to the ones interacting with the application, it's interface and tips when dealing with things such as white space, dark mode, and common design mistakes.
 
