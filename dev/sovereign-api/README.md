@@ -30,7 +30,7 @@ trusted for sign-in requests. The server won't start without the first two.
 - **Node** — one of the 8 skill-tree exercises. Has a `key` (matches the frontend's
   numeric node id), `prerequisites` (node keys that must be mastered first), and display
   fields (`name`, `muscleGroup`, `description`, `x`, `y`, `isApex`).
-- **Quest** — one of the 4 daily quests (`key`, `title`, `xpReward`).
+- **Quest** — one of the 4 daily quests (`key`, `title`, `xpReward`, and a `description` shown when the quest is expanded).
 - **User** — skill tree progress for one account, created on that account's first request
   and linked to it by `userId` (the Better-Auth account id). Tracks `level`, `xp`,
   `masteredNodeKeys`, `masteries` (each node key with its `masteredAt` date), and

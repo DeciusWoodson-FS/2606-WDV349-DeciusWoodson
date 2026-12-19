@@ -25,6 +25,14 @@ The app's graphics and fonts are in [`dev/sovereign-app/public`](../dev/sovereig
 | --- | --- |
 | [Test Plan](./TestPlan.md) | Sovereign's use cases and the manual tests that check each one |
 
+## Maintenance and Installation
+
+| Document | What it covers |
+| --- | --- |
+| [Maintenance Plan](./MaintenancePlan.md) | Weekly, monthly and per-release upkeep, security, and what to do when something breaks |
+| [Installation Guide](../INSTALL.md) | How to install Sovereign on a computer or server |
+| [Database](../database/README.md) | The skill tree and quest data, and how to load and back up the database |
+
 ## Marketing and Launch
 
 | Document | What it covers |

@@ -1,0 +1,98 @@
+[
+  {
+    "key": 1,
+    "description": "Keep a straight line from shoulders to heels. Full range of motion, chest to floor.",
+    "isApex": false,
+    "muscleGroup": "Chest / Triceps / Shoulders",
+    "name": "Standard Pushup",
+    "prerequisites": [],
+    "x": 50,
+    "y": 85
+  },
+  {
+    "key": 2,
+    "description": "Hands together under the chest. Builds the tricep strength needed for planche work.",
+    "isApex": false,
+    "muscleGroup": "Triceps / Chest",
+    "name": "Diamond Pushup",
+    "prerequisites": [
+      1
+    ],
+    "x": 50,
+    "y": 70
+  },
+  {
+    "key": 3,
+    "description": "Lean forward past your hands, protract the scapula, and hold. Focus on core compression.",
+    "isApex": false,
+    "muscleGroup": "Shoulders / Core",
+    "name": "Pseudo Planche",
+    "prerequisites": [
+      2
+    ],
+    "x": 35,
+    "y": 55
+  },
+  {
+    "key": 4,
+    "description": "Shift weight to one arm while the other stays extended. Builds unilateral pressing strength.",
+    "isApex": false,
+    "muscleGroup": "Chest / Shoulders",
+    "name": "Archer Pushup",
+    "prerequisites": [
+      2
+    ],
+    "x": 65,
+    "y": 55
+  },
+  {
+    "key": 5,
+    "description": "Knees tucked to chest, feet off the ground, weight fully on the hands. Hold for time.",
+    "isApex": false,
+    "muscleGroup": "Shoulders / Core",
+    "name": "Tuck Planche",
+    "prerequisites": [
+      3
+    ],
+    "x": 20,
+    "y": 40
+  },
+  {
+    "key": 6,
+    "description": "Deepen the forward lean from the pseudo planche, feet still grounded, shoulders past the hands.",
+    "isApex": false,
+    "muscleGroup": "Shoulders / Core",
+    "name": "Planche Lean",
+    "prerequisites": [
+      3
+    ],
+    "x": 45,
+    "y": 40
+  },
+  {
+    "key": 7,
+    "description": "Full pushup on a single arm with the other hand off the ground. Heavy anti-rotation demand.",
+    "isApex": false,
+    "muscleGroup": "Chest / Triceps / Core",
+    "name": "One-Arm Pushup",
+    "prerequisites": [
+      4
+    ],
+    "x": 80,
+    "y": 40
+  },
+  {
+    "key": 8,
+    "description": "Body fully horizontal, feet off the ground, straight arms. The apex hold of the pushing line.",
+    "isApex": true,
+    "muscleGroup": "Shoulders / Core",
+    "name": "Full Planche",
+    "prerequisites": [
+      5,
+      6,
+      7
+    ],
+    "x": 50,
+    "y": 20
+  }
+]
